@@ -1,6 +1,6 @@
 package dev.lyricsmod;
 
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.render.Camera;
@@ -33,8 +33,8 @@ public final class LyricsRenderer {
         for (int i = 0; i < lines.size(); i++) { if (lines.get(i).time() <= pos) idx = i; else break; }
         if (idx < 0) idx = -1; // before first line: show upcoming ones dimly
 
-        Camera cam = ctx.camera();
-        Vec3d camPos = cam.getPos();
+        Camera cam = mc.gameRenderer.getCamera();
+        Vec3d camPos = cam.getCameraPos();
         Vec3d anchor;
         if (cfg.fixed) {
             anchor = new Vec3d(cfg.fx, cfg.fy, cfg.fz);
@@ -43,7 +43,7 @@ public final class LyricsRenderer {
             anchor = mc.player.getEyePos().add(fwd.multiply(cfg.distance)).add(0, cfg.height, 0);
         }
 
-        MatrixStack matrices = ctx.matrixStack();
+        MatrixStack matrices = ctx.matrices();
         VertexConsumerProvider consumers = ctx.consumers();
         TextRenderer tr = mc.textRenderer;
         double time = System.currentTimeMillis() / 1000.0;
