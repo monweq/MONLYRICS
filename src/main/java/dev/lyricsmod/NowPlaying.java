@@ -39,8 +39,7 @@ public final class NowPlaying {
     private static void runWindows() throws Exception {
         String enc = Base64.getEncoder().encodeToString(WIN_SCRIPT.getBytes(StandardCharsets.UTF_16LE));
         Process p = new ProcessBuilder("powershell", "-NoProfile", "-NonInteractive", "-EncodedCommand", enc)
-                .redirectErrorStream(false).start();
-        p.getErrorStream().transferTo(java.io.OutputStream.nullOutputStream());
+                .redirectError(ProcessBuilder.Redirect.DISCARD).start();
         try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))) {
             String line;
             while ((line = r.readLine()) != null) current = parse(line, 1.0);
@@ -51,8 +50,7 @@ public final class NowPlaying {
     private static void runPolling(String[] cmd) throws Exception {
         boolean linux = cmd[0].equals("playerctl");
         while (true) {
-            Process p = new ProcessBuilder(cmd).redirectErrorStream(false).start();
-            p.getErrorStream().transferTo(java.io.OutputStream.nullOutputStream());
+            Process p = new ProcessBuilder(cmd).redirectError(ProcessBuilder.Redirect.DISCARD).start();
             String out;
             try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))) {
                 out = r.readLine();
