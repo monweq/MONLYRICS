@@ -11,6 +11,6 @@ public class LyricsMod implements ClientModInitializer {
         CFG.load();
         NowPlaying.start();
         LyricsCommand.register();
-        WorldRenderEvents.AFTER_TRANSLUCENT.register(LyricsRenderer::render);
+        WorldRenderEvents.END_MAIN.register(LyricsRenderer::render);
     }
 }
